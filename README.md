@@ -20,11 +20,11 @@ npm test          # jalankan tes engine (Vitest)
 
 ## Deploy
 
-Setiap push ke  otomatis menjalankan tes, build, lalu deploy ke GitHub Pages
+Setiap push ke `main` otomatis menjalankan tes, build, lalu deploy ke GitHub Pages
 lewat [workflow ini](.github/workflows/deploy.yml). Prasyarat sekali saja: di repo GitHub,
 buka **Settings → Pages** dan pilih **Source: GitHub Actions**.
 
-Aplikasi memakai , jadi bisa jalan di alamat  tanpa perubahan konfigurasi.
+Aplikasi memakai `base: './'`, jadi bisa jalan di alamat `https://<user>.github.io/<repo>/` tanpa perubahan konfigurasi.
 
 ## Teknologi
 
