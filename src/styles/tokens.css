@@ -1,0 +1,109 @@
+/* Sistem desain "Nyali" — lihat docs/DESIGN.md §3 */
+
+:root {
+  /* Warna khas (sama di tema gelap & terang) */
+  --truth-300: #a7a2ff;
+  --truth-500: #6c63ff;
+  --truth-700: #4a42d6;
+  --truth-900: #231f5c;
+  --dare-300: #ffaa94;
+  --dare-500: #ff6b4a;
+  --dare-700: #d9452a;
+  --dare-900: #5c1e10;
+  --accent: #ffd23f;
+  --accent-700: #d9a800;
+  --accent-800: #7a5c00; /* teks kuning yang terbaca di latar terang */
+  --on-accent: #3a2a00;
+  --success: #3ddc97;
+  --success-700: #1fa56b;
+  --on-success: #0b3b26;
+  --danger: #ff4d6d;
+
+  /* Warna avatar pemain */
+  --player-1: #a7a2ff;
+  --player-2: #ffaa94;
+  --player-3: #3ddc97;
+  --player-4: #ffd23f;
+  --player-5: #7cd4ff;
+  --player-6: #ff8fc8;
+  --player-7: #c4f06a;
+  --player-8: #ffb35c;
+
+  /* Tipografi */
+  --font-display: 'Fredoka Variable', 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.5rem;
+  --fs-hero: 3.5rem;
+  --lh-tight: 1.15;
+  --lh-body: 1.55;
+
+  /* Spasi (kelipatan 4) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+
+  /* Bentuk */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-card: 32px;
+  --r-pill: 999px;
+  --tap: 56px;
+  --tap-sm: 44px;
+  --max-w: 480px;
+
+  /* Kedalaman */
+  --press-depth: 6px;
+  --shadow-card: 0 20px 40px rgb(0 0 0 / 0.45);
+  --focus-ring: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent);
+
+  /* Gerak */
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-flip: 600ms;
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tema gelap (default) */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #14121f;
+  --surface-1: #1e1b2e;
+  --surface-2: #2a2640;
+  --text: #f5f3ff;
+  --text-dim: #a9a3c7;
+  --border: #3a3556;
+  --press-shadow: rgb(0 0 0 / 0.4);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #fff8f0;
+  --surface-1: #ffffff;
+  --surface-2: #f3eeff;
+  --text: #1e1b2e;
+  --text-dim: #5e5880;
+  --border: #e4ddf5;
+  --press-shadow: rgb(30 27 46 / 0.18);
+  --shadow-card: 0 20px 40px rgb(30 27 46 / 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-flip: 0ms;
+    --ease-bounce: linear;
+  }
+}

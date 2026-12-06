@@ -1,0 +1,42 @@
+.wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+
+.pill {
+  min-width: 70%;
+  padding: var(--s-8) var(--s-6);
+  border-radius: var(--r-card);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-hero);
+  color: #fff;
+  box-shadow: var(--shadow-card);
+  animation: tick 90ms var(--ease-out);
+}
+
+.truth {
+  background: var(--truth-500);
+}
+
+.dare {
+  background: var(--dare-500);
+}
+
+.landed {
+  animation: land 350ms var(--ease-bounce);
+}
+
+@keyframes tick {
+  from {
+    transform: scale(0.92);
+  }
+}
+
+@keyframes land {
+  50% {
+    transform: scale(1.12) rotate(-3deg);
+  }
+}

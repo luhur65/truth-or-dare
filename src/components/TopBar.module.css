@@ -1,0 +1,35 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--tap-sm);
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+}
+
+.spacer {
+  width: var(--tap-sm);
+  flex-shrink: 0;
+}
+
+.iconBtn {
+  width: var(--tap-sm);
+  height: var(--tap-sm);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  transition: color var(--dur-fast);
+}
+
+.iconBtn:hover {
+  color: var(--text);
+}

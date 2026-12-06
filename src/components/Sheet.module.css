@@ -1,0 +1,44 @@
+.sheet {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: var(--max-w);
+  max-height: 85dvh;
+  border: none;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--surface-1);
+  color: var(--text);
+  padding: 0;
+}
+
+.sheet[open] {
+  animation: slide var(--dur-base) var(--ease-out);
+}
+
+.sheet::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-3) var(--s-6) max(var(--s-6), env(safe-area-inset-bottom));
+}
+
+.handle {
+  align-self: center;
+  width: 40px;
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: var(--border);
+}
+
+.title {
+  font-size: var(--fs-xl);
+}
+
+@keyframes slide {
+  from {
+    transform: translateY(100%);
+  }
+}

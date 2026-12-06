@@ -1,0 +1,192 @@
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.players {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-3);
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  animation: enter var(--dur-base) var(--ease-out);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.mini {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--text-dim);
+}
+
+.mini:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.mini:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.addForm {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: var(--tap);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-md);
+  border: 2px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-md);
+  transition: border-color var(--dur-fast);
+}
+
+.input::placeholder {
+  color: var(--text-dim);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.input[aria-invalid] {
+  border-color: var(--danger);
+}
+
+.addBtn {
+  width: var(--tap);
+  height: var(--tap);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 4px 0 var(--accent-700);
+  transition: transform var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.addBtn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--accent-700);
+}
+
+.packs {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.pack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  border: 2px solid var(--border);
+  background: var(--surface-1);
+  cursor: pointer;
+  transition: border-color var(--dur-fast), background-color var(--dur-fast);
+}
+
+.pack:has(:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+.packOn {
+  border-color: var(--accent);
+}
+
+.packName {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-lg);
+}
+
+.check {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+}
+
+.packOn .check {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.packDesc {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+}
+
+.packCount {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.t {
+  color: var(--truth-300);
+}
+
+.d {
+  color: var(--dare-300);
+}
+
+[data-theme='light'] .t {
+  color: var(--truth-700);
+}
+
+[data-theme='light'] .d {
+  color: var(--dare-700);
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: var(--s-4) 0 var(--s-2);
+  background: linear-gradient(to top, var(--bg) 75%, transparent);
+}

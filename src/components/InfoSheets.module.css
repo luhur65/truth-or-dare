@@ -1,0 +1,43 @@
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  overflow-y: auto;
+}
+
+.item {
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.item summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.item p {
+  margin-top: var(--s-2);
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.about div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.about dt {
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.about dd {
+  text-align: right;
+  font-weight: 600;
+}

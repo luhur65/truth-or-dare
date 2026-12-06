@@ -1,0 +1,28 @@
+{
+  "id": "keluarga",
+  "name": "Keluarga",
+  "description": "Aman dimainkan bersama adik, orang tua, dan saudara",
+  "cards": [
+    { "id": "keluarga-t01", "kind": "truth", "level": "santai", "text": "Masakan rumah apa yang paling kamu rindukan?" },
+    { "id": "keluarga-t02", "kind": "truth", "level": "santai", "text": "Kenangan liburan keluarga paling seru menurutmu?" },
+    { "id": "keluarga-t03", "kind": "truth", "level": "santai", "text": "Cita-citamu waktu kecil apa?" },
+    { "id": "keluarga-t04", "kind": "truth", "level": "santai", "text": "Siapa di keluarga ini yang paling lucu?" },
+    { "id": "keluarga-t05", "kind": "truth", "level": "santai", "text": "Kalau bisa punya satu kekuatan super, kamu pilih apa?" },
+    { "id": "keluarga-t06", "kind": "truth", "level": "santai", "text": "Hal kecil apa yang bikin harimu bahagia?" },
+    { "id": "keluarga-t07", "kind": "truth", "level": "santai", "text": "Kartun atau film apa yang paling sering kamu tonton waktu kecil?" },
+    { "id": "keluarga-t08", "kind": "truth", "level": "santai", "text": "Pekerjaan rumah apa yang paling malas kamu kerjakan?" },
+    { "id": "keluarga-t09", "kind": "truth", "level": "seru", "text": "Pernah pura-pura sakit supaya tidak sekolah?" },
+    { "id": "keluarga-t10", "kind": "truth", "level": "seru", "text": "Kenakalan masa kecil apa yang belum pernah ketahuan?" },
+
+    { "id": "keluarga-d01", "kind": "dare", "level": "santai", "text": "Peluk orang di sebelah kananmu." },
+    { "id": "keluarga-d02", "kind": "dare", "level": "santai", "text": "Peragakan anggota keluarga lain, biar yang lain menebak siapa." },
+    { "id": "keluarga-d03", "kind": "dare", "level": "santai", "text": "Berkokok seperti ayam jantan 3 kali." },
+    { "id": "keluarga-d04", "kind": "dare", "level": "santai", "text": "Berdiri dengan satu kaki sampai giliran berikutnya selesai." },
+    { "id": "keluarga-d05", "kind": "dare", "level": "santai", "text": "Ucapkan terima kasih untuk satu hal spesifik ke setiap orang di sini." },
+    { "id": "keluarga-d06", "kind": "dare", "level": "santai", "text": "Sebutkan perkalian 8 dari 8×1 sampai 8×10 tanpa salah." },
+    { "id": "keluarga-d07", "kind": "dare", "level": "santai", "text": "Ceritakan dongeng singkat dengan suara yang berbeda-beda." },
+    { "id": "keluarga-d08", "kind": "dare", "level": "santai", "text": "Buat wajah paling lucu dan tahan selama 10 detik." },
+    { "id": "keluarga-d09", "kind": "dare", "level": "seru", "text": "Nyanyikan lagu kesukaan orang tuamu." },
+    { "id": "keluarga-d10", "kind": "dare", "level": "seru", "text": "Biarkan yang termuda memberimu satu tantangan kecil." }
+  ]
+}

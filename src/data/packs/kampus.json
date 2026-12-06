@@ -1,0 +1,28 @@
+{
+  "id": "kampus",
+  "name": "Anak Kampus",
+  "description": "Soal kuliah, tugas, dosen, dan kehidupan mahasiswa",
+  "cards": [
+    { "id": "kampus-t01", "kind": "truth", "level": "santai", "text": "Mata kuliah apa yang paling bikin kamu pusing?" },
+    { "id": "kampus-t02", "kind": "truth", "level": "santai", "text": "Alasan paling kreatif yang pernah kamu pakai saat telat masuk kelas?" },
+    { "id": "kampus-t03", "kind": "truth", "level": "santai", "text": "Jam berapa paling larut kamu begadang demi tugas?" },
+    { "id": "kampus-t04", "kind": "truth", "level": "santai", "text": "Kalau tidak kuliah di jurusan ini, kamu ingin kuliah apa?" },
+    { "id": "kampus-t05", "kind": "truth", "level": "seru", "text": "Pernah tertidur di kelas? Ceritakan kejadiannya." },
+    { "id": "kampus-t06", "kind": "truth", "level": "seru", "text": "Pernah titip absen? Berapa kali kira-kira?" },
+    { "id": "kampus-t07", "kind": "truth", "level": "seru", "text": "Siapa teman kelompok yang paling sering kamu andalkan?" },
+    { "id": "kampus-t08", "kind": "truth", "level": "seru", "text": "Nilai terendah yang pernah kamu dapat, dan di mata kuliah apa?" },
+    { "id": "kampus-t09", "kind": "truth", "level": "berani", "text": "Pernah naksir teman sekelas? Masih kuliah di sini?" },
+    { "id": "kampus-t10", "kind": "truth", "level": "berani", "text": "Tugas apa yang pernah kamu kerjakan 1 jam sebelum deadline?" },
+
+    { "id": "kampus-d01", "kind": "dare", "level": "santai", "text": "Presentasikan isi tasmu seolah sedang sidang skripsi selama 30 detik." },
+    { "id": "kampus-d02", "kind": "dare", "level": "santai", "text": "Tirukan gaya dosen favoritmu saat membuka kuliah." },
+    { "id": "kampus-d03", "kind": "dare", "level": "santai", "text": "Sebutkan 5 nama mata kuliah semester ini dalam 10 detik." },
+    { "id": "kampus-d04", "kind": "dare", "level": "santai", "text": "Jelaskan jurusanmu ke anak umur 5 tahun (pemain lain jadi anaknya)." },
+    { "id": "kampus-d05", "kind": "dare", "level": "seru", "text": "Nyanyikan mars atau hymne kampusmu, sebisanya." },
+    { "id": "kampus-d06", "kind": "dare", "level": "seru", "text": "Buat pantun tentang tugas yang menumpuk." },
+    { "id": "kampus-d07", "kind": "dare", "level": "seru", "text": "Peragakan mahasiswa yang panik karena lupa ada kuis." },
+    { "id": "kampus-d08", "kind": "dare", "level": "seru", "text": "Berikan motivasi ala seminar ke pemain di sebelahmu selama 30 detik." },
+    { "id": "kampus-d09", "kind": "dare", "level": "berani", "text": "Kirim pesan \"Semangat ya kuliahnya!\" ke grup kelasmu." },
+    { "id": "kampus-d10", "kind": "dare", "level": "berani", "text": "Tunjukkan riwayat pencarian terakhirmu yang berhubungan dengan tugas." }
+  ]
+}
