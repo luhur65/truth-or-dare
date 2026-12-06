@@ -18,6 +18,14 @@ npm run preview   # coba hasil build (termasuk service worker / offline)
 npm test          # jalankan tes engine (Vitest)
 ```
 
+## Deploy
+
+Setiap push ke  otomatis menjalankan tes, build, lalu deploy ke GitHub Pages
+lewat [workflow ini](.github/workflows/deploy.yml). Prasyarat sekali saja: di repo GitHub,
+buka **Settings → Pages** dan pilih **Source: GitHub Actions**.
+
+Aplikasi memakai , jadi bisa jalan di alamat  tanpa perubahan konfigurasi.
+
 ## Teknologi
 
 Vite · TypeScript · Vitest · Preact + Signals · idb-keyval · CSS Modules + design tokens · vite-plugin-pwa (Workbox)
