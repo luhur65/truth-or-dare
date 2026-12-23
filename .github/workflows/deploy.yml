@@ -27,7 +27,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run build:server
       - run: npm run build
+        env:
+          # Alamat server room (lihat docs/SERVER.md). Bisa diganti lewat variabel repo tanpa mengubah kode.
+          VITE_ROOM_SERVER: ${{ vars.VITE_ROOM_SERVER || 'wss://games.karaya.site/tod/ws' }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,6 +1,8 @@
 # Truth or Dare
 
 Game Truth or Dare berbasis web (PWA) yang bisa dimainkan **offline**, cukup satu HP dioper bergiliran.
+Ada juga **mode online**: tiap pemain memakai HP sendiri dan bertemu di room lewat kode 4 huruf
+(butuh [server room](docs/SERVER.md)).
 
 Fitur: 3 paket bawaan (76 kartu) dengan level Santai / Seru / Berani, roda Acak, skor dan gelar lucu-lucuan,
 paket kartu buatan sendiri (tersimpan di IndexedDB, bisa diekspor/impor sebagai file JSON), suara dan getar,
@@ -34,6 +36,7 @@ Vite · TypeScript · Vitest · Preact + Signals · idb-keyval · CSS Modules + 
 
 ```
 src/
+  online/       kontrak pesan aplikasi ↔ server room
   engine/       logika game murni: reducer, dek, pengacak ber-seed, validasi paket
   data/packs/   paket kartu (JSON)
   components/   komponen UI (Button, NetChip, UpdateToast, …)
@@ -41,6 +44,7 @@ src/
   store/        state global: game (tersimpan otomatis), paket kustom (IndexedDB), setelan, jaringan, wake lock
   feedback/     suara (Web Audio, tanpa file) dan getar
   styles/       tokens.css (sistem desain "Nyali") dan base.css
+server/         server room untuk mode online (Node.js + WebSocket)
 public/icons/   ikon PWA
 legacy/         versi lama (Materialize + jQuery), untuk referensi
 ```

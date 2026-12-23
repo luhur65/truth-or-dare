@@ -188,6 +188,16 @@ describe('jalannya game', () => {
     }
   });
 
+  it('PASS melompati giliran tanpa mengubah skor, dan hanya untuk pemain yang sedang giliran', () => {
+    const s = ready({ type: 'CHOOSE', choice: 'dare' });
+    const first = s.players[0].id;
+    const next = reduce(s, { type: 'PASS', player: first }, catalog);
+    expect(next.phase).toBe('turn');
+    expect(next.current).toBe(1);
+    expect(next.players).toEqual(s.players);
+    expect(reduce(next, { type: 'PASS', player: first }, catalog)).toBe(next);
+  });
+
   it('END lalu PLAY_AGAIN kembali ke setup dengan pemain sama dan skor nol', () => {
     let s = ready({ type: 'CHOOSE', choice: 'dare' }, { type: 'DONE' }, { type: 'END' });
     expect(s.phase).toBe('summary');

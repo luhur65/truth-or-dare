@@ -16,7 +16,7 @@ import { catalog } from './packs';
 const KEY = 'tod:game:v1';
 const PHASES: Phase[] = ['setup', 'turn', 'revealed', 'summary'];
 
-export type View = 'home' | 'packs' | 'editor' | 'settings' | 'game';
+export type View = 'home' | 'packs' | 'editor' | 'settings' | 'game' | 'online';
 
 const num = (v: unknown, fallback: number) => (typeof v === 'number' && Number.isFinite(v) ? v : fallback);
 const strArr = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);

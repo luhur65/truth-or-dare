@@ -227,6 +227,12 @@ export function reduce(state: GameState, action: Action, catalog: Catalog): Game
       return advance({ ...state, players });
     }
 
+    case 'PASS':
+      // Id pemain dicek agar tekanan ganda tidak ikut melompati pemain berikutnya.
+      return (state.phase === 'turn' || state.phase === 'revealed') && currentPlayer(state)?.id === action.player
+        ? advance(state)
+        : state;
+
     case 'END':
       return state.phase === 'turn' || state.phase === 'revealed'
         ? { ...state, phase: 'summary', card: null }

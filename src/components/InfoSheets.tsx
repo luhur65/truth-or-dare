@@ -1,8 +1,17 @@
 import { Button } from './Button';
+import { onlineEnabled } from '../store/online';
 import { Sheet } from './Sheet';
 import styles from './InfoSheets.module.css';
 
 const FAQ: [string, string][] = [
+  ...(onlineEnabled
+    ? ([
+        [
+          'Bagaimana cara main dari HP masing-masing?',
+          'Pilih Main online, buat room, lalu bagikan kode atau tautannya. Mode ini butuh internet; mode satu HP tetap bisa dimainkan offline.',
+        ],
+      ] as [string, string][])
+    : []),
   [
     'Apa itu Truth or Dare?',
     'Permainan giliran: setiap pemain memilih Truth (menjawab pertanyaan dengan jujur) atau Dare (melakukan tantangan).',
@@ -21,7 +30,7 @@ const FAQ: [string, string][] = [
   ],
   [
     'Paket buatan sendiri tersimpan di mana?',
-    'Hanya di HP ini, tidak dikirim ke mana pun. Pakai tombol Bagikan di layar Paket untuk menyimpan cadangan atau mengirimnya ke teman.',
+    'Di HP ini. Isinya hanya dikirim ke server kalau kamu memakainya di room online. Pakai tombol Bagikan di layar Paket untuk menyimpan cadangan atau mengirimnya ke teman.',
   ],
 ];
 
@@ -61,7 +70,10 @@ export function AboutSheet({ open, onClose }: { open: boolean; onClose: () => vo
         </div>
         <div>
           <dt>Privasi</dt>
-          <dd>Semua data (pemain, skor, paket) hanya tersimpan di perangkat ini.</dd>
+          <dd>
+            Data tersimpan di perangkat ini.
+            {onlineEnabled && ' Saat main online, nama, skor, dan paket yang dipakai lewat server room dan dihapus saat room ditutup.'}
+          </dd>
         </div>
       </dl>
       <Button variant="ghost" size="md" block onClick={onClose}>

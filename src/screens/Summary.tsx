@@ -1,13 +1,45 @@
+import type { ComponentChildren } from 'preact';
 import { Avatar } from '../components/Avatar';
 import { Button } from '../components/Button';
 import { Icon } from '../components/Icon';
 import { TopBar } from '../components/TopBar';
-import { awards, ranking } from '../engine';
+import { awards, ranking, type GameState } from '../engine';
 import { game, goHome, newGame, rematch } from '../store/game';
 import styles from './Summary.module.css';
 
+/** Mode satu HP. */
 export function Summary() {
-  const s = game.value;
+  return (
+    <SummaryScreen
+      state={game.value}
+      backLabel="Ke beranda"
+      actions={
+        <>
+          <Button variant="accent" block icon={<Icon name="refresh" />} onClick={rematch}>
+            Main lagi
+          </Button>
+          <div class="row">
+            <Button variant="ghost" size="md" block icon={<Icon name="users" size={18} />} onClick={newGame}>
+              Ubah pemain
+            </Button>
+            <Button variant="ghost" size="md" block icon={<Icon name="home" size={18} />} onClick={goHome}>
+              Beranda
+            </Button>
+          </div>
+        </>
+      }
+    />
+  );
+}
+
+interface SummaryScreenProps {
+  state: GameState;
+  backLabel: string;
+  banner?: ComponentChildren;
+  actions: ComponentChildren;
+}
+
+export function SummaryScreen({ state: s, backLabel, banner, actions }: SummaryScreenProps) {
   const ranked = ranking(s.players);
   const titles = awards(s.players);
   const played = s.players.reduce((n, p) => n + p.truths + p.dares + p.skipped, 0);
@@ -16,7 +48,8 @@ export function Summary() {
 
   return (
     <main class="screen enter">
-      <TopBar title="Ringkasan" onBack={goHome} backLabel="Ke beranda" />
+      <TopBar title="Ringkasan" onBack={goHome} backLabel={backLabel} />
+      {banner}
 
       <header class={styles.hero}>
         <h1 class={styles.title}>Game selesai!</h1>
@@ -57,19 +90,7 @@ export function Summary() {
         </ol>
       </section>
 
-      <div class="stack push-bottom">
-        <Button variant="accent" block icon={<Icon name="refresh" />} onClick={rematch}>
-          Main lagi
-        </Button>
-        <div class="row">
-          <Button variant="ghost" size="md" block icon={<Icon name="users" size={18} />} onClick={newGame}>
-            Ubah pemain
-          </Button>
-          <Button variant="ghost" size="md" block icon={<Icon name="home" size={18} />} onClick={goHome}>
-            Beranda
-          </Button>
-        </div>
-      </div>
+      <div class="stack push-bottom">{actions}</div>
     </main>
   );
 }

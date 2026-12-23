@@ -7,6 +7,7 @@ import { Toggle } from '../components/Toggle';
 import { TopBar } from '../components/TopBar';
 import { cue } from '../feedback';
 import { goHome } from '../store/game';
+import { onlineEnabled } from '../store/online';
 import { canVibrate, hapticsOn, soundOn, themePref, type ThemePref } from '../store/settings';
 
 export function Settings() {
@@ -69,7 +70,7 @@ export function Settings() {
       </section>
 
       <p class="hint push-bottom">
-        Truth or Dare {__APP_VERSION__} · semua data tersimpan di perangkat ini dan tidak dikirim ke mana pun.
+        Truth or Dare {__APP_VERSION__} · {onlineEnabled ? 'data tersimpan di perangkat ini, kecuali saat main online.' : 'semua data tersimpan di perangkat ini dan tidak dikirim ke mana pun.'}
       </p>
 
       <FaqSheet open={faq} onClose={() => setFaq(false)} />

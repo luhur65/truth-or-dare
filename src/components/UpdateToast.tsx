@@ -1,3 +1,4 @@
+import { useEffect } from 'preact/hooks';
 import { useRegisterSW } from 'virtual:pwa-register/preact';
 import { Button } from './Button';
 import styles from './UpdateToast.module.css';
@@ -9,6 +10,13 @@ export function UpdateToast() {
     needRefresh: [needRefresh, setNeedRefresh],
     updateServiceWorker,
   } = useRegisterSW();
+
+  // Cukup kabar singkat: jangan sampai menutupi tombol di bawah layar. Info versi baru tetap menunggu jawaban.
+  useEffect(() => {
+    if (!offlineReady) return;
+    const t = setTimeout(() => setOfflineReady(false), 3500);
+    return () => clearTimeout(t);
+  }, [offlineReady]);
 
   if (!offlineReady && !needRefresh) return null;
 

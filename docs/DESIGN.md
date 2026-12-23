@@ -17,7 +17,7 @@ Dokumen ini jadi acuan refaktor. Prinsipnya: **offline-first, mobile-first, satu
 | Offline | **vite-plugin-pwa (Workbox)** | Precache otomatis dari hasil build; menggantikan daftar `urlToCache` manual yang rapuh |
 | Penyimpanan | **localStorage** (setelan, pemain) + **IndexedDB via `idb-keyval`** (kartu buatan sendiri, riwayat) | Tetap jalan tanpa internet |
 | Font | **@fontsource** (self-hosted) | Font ikut ter-cache sehingga offline tetap rapi |
-| Online (fase 2) | **Supabase Realtime** atau **Firebase RTDB** | Room multiplayer lewat kode room |
+| Online | **Server room sendiri** (Node.js + WebSocket, `server/`) | Dipasang di VPS sendiri; memakai engine yang sama. Lihat [SERVER.md](SERVER.md) |
 | Tes | **Vitest** | Untuk menguji engine game (fungsi murni) |
 | Deploy | GitHub Pages / Netlify / Vercel | Hosting statis, HTTPS (wajib untuk PWA) |
 
@@ -26,7 +26,7 @@ Dokumen ini jadi acuan refaktor. Prinsipnya: **offline-first, mobile-first, satu
 Seluruh aturan game ditulis sebagai **state machine murni** (`reducer(state, action) → state`) tanpa DOM dan tanpa jaringan. Akibatnya:
 
 - **Offline:** UI memanggil reducer secara lokal.
-- **Online:** action yang sama dikirim ke room dan reducer yang sama dijalankan di semua perangkat, jadi hasilnya identik.
+- **Online:** action dikirim ke server room, reducer yang sama dijalankan **di server**, lalu state hasilnya disiarkan ke semua HP. Seed dan urutan dek tidak pernah dikirim, jadi kartu berikutnya tidak bisa diintip.
 - Engine bisa dites dengan Vitest tanpa browser.
 
 ```
@@ -39,7 +39,7 @@ Seluruh aturan game ditulis sebagai **state machine murni** (`reducer(state, act
                 └─────────┬─────────┘
           lokal ┌─────────┴─────────┐ online (fase 2)
                 ▼                   ▼
-        engine.reduce()      SyncAdapter ⇄ Supabase room
+        engine.reduce()      server room (engine.reduce())
                 │                   │
                 └──────┬────────────┘
                        ▼
@@ -253,4 +253,4 @@ Bentuknya bulat dan empuk, sudut kartunya besar, dan gerakannya memantul ringan.
 3. **UI:** layar Home → Setup → Giliran → Kartu → Ringkasan, plus komponen inti.
 4. **Polish:** animasi flip, suara, getar, tema terang, aksesibilitas, prompt update PWA.
 5. **Konten:** paket kustom (IndexedDB), FAQ dan Tentang dipindah ke sheet.
-6. **Online (fase 2):** room dengan kode 4 huruf, `SyncAdapter` Supabase, semua perangkat melihat kartu yang sama.
+6. **Online:** room dengan kode 4 huruf di server sendiri, semua perangkat melihat kartu yang sama.

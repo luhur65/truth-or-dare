@@ -1,0 +1,96 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+/* .input dari Setup memakai flex: 1 untuk baris; di kolom ini tingginya harus tetap. */
+.field input {
+  flex: none;
+}
+
+.code {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.or,
+.center {
+  text-align: center;
+}
+
+.center {
+  color: var(--text-dim);
+}
+
+.banner {
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+.ticket {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+  border: 2px dashed var(--border);
+  text-align: center;
+}
+
+.bigCode {
+  margin-bottom: var(--s-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.15em;
+  /* Jarak antar huruf juga ditambahkan setelah huruf terakhir; geser agar tetap di tengah. */
+  text-indent: 0.15em;
+}
+
+.wrap {
+  overflow-wrap: anywhere;
+}
+
+.host {
+  padding: 2px var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.options div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.options dt {
+  color: var(--text-dim);
+}
+
+.options dd {
+  text-align: right;
+  font-weight: 600;
+}

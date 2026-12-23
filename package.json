@@ -6,9 +6,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:server": "vite build -c vite.server.config.ts && node dist-server/server.mjs",
     "build": "tsc -b && vite build",
+    "build:server": "tsc -p server && vite build -c vite.server.config.ts",
     "preview": "vite preview",
-    "typecheck": "tsc -b",
+    "typecheck": "tsc -b && tsc -p server",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -21,9 +23,12 @@
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vite-plugin-pwa": "^2.0.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "ws": "^8.23.4"
   }
 }

@@ -6,6 +6,7 @@ import { Icon } from '../components/Icon';
 import { NetChip } from '../components/NetChip';
 import { currentPlayer } from '../engine';
 import { game, inProgress, newGame, openView } from '../store/game';
+import { onlineEnabled, room } from '../store/online';
 import { theme, toggleTheme } from '../store/settings';
 import styles from './Home.module.css';
 
@@ -45,7 +46,7 @@ export function Home() {
           <span class={styles.or}>atau</span>
           <span class={styles.dare}>Dare</span>
         </h1>
-        <p class={styles.tagline}>Jujur atau berani? Main bareng teman, cukup satu HP.</p>
+        <p class={styles.tagline}>Jujur atau berani? {onlineEnabled ? 'Main di satu HP, atau dari HP masing-masing.' : 'Main bareng teman, cukup satu HP.'}</p>
       </section>
 
       <nav class={styles.actions} aria-label="Menu utama">
@@ -66,6 +67,11 @@ export function Home() {
         ) : (
           <Button variant="accent" block icon={<Icon name="play" />} onClick={play}>
             Main sekarang
+          </Button>
+        )}
+        {onlineEnabled && (
+          <Button variant="truth" size="md" block icon={<Icon name="users" size={18} />} onClick={() => openView('online')}>
+            {room.value ? `Kembali ke room ${room.value.code}` : 'Main online'}
           </Button>
         )}
         <div class={styles.row}>

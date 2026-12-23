@@ -80,5 +80,7 @@ export type Action =
   | { type: 'CHOOSE'; choice: Choice }
   | { type: 'DONE' }
   | { type: 'SKIP' }
+  /** Lompati giliran `player` tanpa mengubah skor (mode online: pemain terputus atau keluar). */
+  | { type: 'PASS'; player: string }
   | { type: 'END' }
   | { type: 'PLAY_AGAIN' };

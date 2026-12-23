@@ -1,5 +1,6 @@
 import { effect } from '@preact/signals';
 import { inProgress, view } from './game';
+import { room } from './online';
 
 /**
  * Jaga layar tetap menyala selama game berjalan (HP dioper-oper, jangan sampai layar mati).
@@ -7,7 +8,11 @@ import { inProgress, view } from './game';
  */
 let sentinel: WakeLockSentinel | null = null;
 
-const wanted = () => view.value === 'game' && inProgress.value && document.visibilityState === 'visible';
+const playing = () => {
+  const online = room.value?.state.phase;
+  return (view.value === 'game' && inProgress.value) || (view.value === 'online' && (online === 'turn' || online === 'revealed'));
+};
+const wanted = () => playing() && document.visibilityState === 'visible';
 
 async function sync() {
   if (!('wakeLock' in navigator)) return;
@@ -26,8 +31,7 @@ async function sync() {
 
 export function keepScreenOn() {
   effect(() => {
-    void view.value;
-    void inProgress.value;
+    playing(); // berlangganan perubahan
     void sync();
   });
   // Wake lock otomatis lepas saat tab disembunyikan; minta lagi saat kembali.
